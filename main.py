@@ -14,8 +14,9 @@ def write_entry(out_dir: str) -> str:
     text = LINE.strip()
     if not (1 <= len(text) <= 280) or not text.strip():
         raise ValueError("the gate takes 1..280 characters of non-blank UTF-8 text")
-    if len(text.split()) > 25:
-        raise ValueError("the judge brief asks for 25 words or fewer")
+    words = len(text.split())
+    if words > 25:
+        raise ValueError(f"the judge brief asks for 25 words or fewer, this line has {words}")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
